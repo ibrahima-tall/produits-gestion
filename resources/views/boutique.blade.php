@@ -1,10 +1,13 @@
 @extends('layouts.app')
 
 @section('content')
-<h2 class="fw-bold mb-1 page-title">
-    <i class="bi bi-shop me-2"></i>Bou<span>tique</span>
-</h2>
-<p class="page-subtitle">Découvrez tous nos produits</p>
+<div class="container py-5">
+    
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1 page-title">
+            <i class="bi bi-shop me-2"></i>Bou<span>tique</span>
+        </h2>
+        <p class="page-subtitle text-muted">Découvrez tous nos produits</p>
     </div>
 
     {{-- Filtres catégories --}}
@@ -12,6 +15,7 @@
         <a href="{{ route('boutique') }}"
            class="btn rounded-pill px-4 {{ !request('categorie') ? 'btn-danger' : 'btn-outline-secondary' }}"
            style="font-size:13px">Toutes</a>
+        
         @foreach($categories as $cat)
             <a href="{{ route('boutique', ['categorie' => $cat]) }}"
                class="btn rounded-pill px-4 {{ request('categorie') == $cat ? 'btn-danger' : 'btn-outline-secondary' }}"
@@ -26,12 +30,22 @@
             <div class="card border-0 shadow-sm h-100" style="border-radius:16px;overflow:hidden;transition:transform 0.2s"
                  onmouseover="this.style.transform='translateY(-5px)'"
                  onmouseout="this.style.transform='translateY(0)'">
-                <div style="overflow:hidden;height:180px">
+                
+                <div style="overflow:hidden;height:180px; position: relative;">
+                    {{-- DEBUG : Affichage de l'URL générée --}}
+                    <div style="position: absolute; top: 0; background: rgba(255,255,255,0.8); width: 100%; z-index: 10;">
+                        <code class="text-danger" style="font-size: 9px; word-break: break-all;">
+                            {{ asset('storage/'.$p->image) }}
+                        </code>
+                    </div>
+
                     <img src="{{ asset('storage/'.$p->image) }}"
+                         alt="{{ $p->nom }}"
                          style="width:100%;height:180px;object-fit:cover;transition:transform 0.3s"
                          onmouseover="this.style.transform='scale(1.05)'"
                          onmouseout="this.style.transform='scale(1)'">
                 </div>
+
                 <div class="card-body">
                     @if($p->categorie)
                         <span class="badge rounded-pill mb-2 px-3" style="background:#e8f0fe;color:#0f3460;font-size:11px">
@@ -44,6 +58,7 @@
                         {{ number_format($p->prix, 0, ',', ' ') }} FCFA
                     </div>
                 </div>
+
                 <div class="card-footer border-0 bg-white pb-3 px-3">
                     <a href="{{ route('produits.show', $p) }}"
                        class="btn w-100 rounded-pill fw-500"
@@ -61,6 +76,10 @@
         @endforelse
     </div>
 
-    <div class="mt-4">{{ $produits->links() }}</div>
+    {{-- Pagination --}}
+    <div class="mt-4">
+        {{ $produits->links() }}
+    </div>
+
 </div>
 @endsection
